@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Me Get to ROBOCARNIVAL 2024 | A Grateful Request</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gfm-blue: #00b964;
+            --gfm-dark: #2d2d2d;
+            --gfm-gray: #757575;
+            --gfm-light-gray: #f8f8f8;
+            --gfm-white: #ffffff;
+            --gfm-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            color: var(--gfm-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 10px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--gfm-blue);
+        }
+
+        .hero {
+            background-color: var(--gfm-white);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--gfm-shadow);
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--gfm-dark);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--gfm-gray);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .progress-container {
+            background-color: var(--gfm-light-gray);
+            border-radius: 100px;
+            height: 12px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--gfm-blue);
+            border-radius: 100px;
+            width: 0%;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .progress-raised {
+            color: var(--gfm-blue);
+        }
+
+        .cta-container {
+            position: relative;
+            min-height: 60px;
+            margin: 25px 0;
+        }
+
+        #ctaButton {
+            display: inline-block;
+            background-color: var(--gfm-blue);
+            color: white;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            box-shadow: 0 4px 14px rgba(0, 185, 100, 0.4);
+            border: none;
+        }
+
+        #ctaButton:hover {
+            background-color: #00a257;
+        }
+
+        /* Modal/Popup Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            position: relative;
+            min-height: 50px;
+        }
+
+        .modal-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 100px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s;
+            position: static;
+        }
+
+        .modal-btn:active {
+            transform: scale(0.95);
+        }
+
+        .modal-yes {
+            background-color: var(--gfm-blue);
+            color: white;
+            position: static;
+        }
+
+        .modal-no {
+            background-color: #ff4444;
+            color: white;
+            position: absolute;
+        }
+
+        .modal-no.teleporting {
+            transition: all 0.5s ease;
+        }
+
+        .thank-you-message {
+            display: none;
+            background-color: #f0fff4;
+            border: 2px solid #00b964;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .thank-you-message.show {
+            display: block;
+        }
+
+        .section {
+            background-color: var(--gfm-white);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--gfm-shadow);
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--gfm-dark);
+        }
+
+        .section p, .section li {
+            margin-bottom: 15px;
+            color: var(--gfm-dark);
+        }
+
+        .section ul {
+            padding-left: 20px;
+        }
+
+        .budget-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .budget-item:last-child {
+            border-bottom: none;
+        }
+
+        .budget-cost {
+            font-weight: 600;
+            color: var(--gfm-blue);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--gfm-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design for Mobile */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero {
+                padding: 20px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            #ctaButton {
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+            .modal-buttons {
+                flex-direction: column;
+                gap: 10px;
+                min-height: 120px;
+            }
+
+            .modal-btn {
+                width: 100%;
+            }
+
+            .modal-no {
+                position: absolute;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="brand">#RoboFund</div>
+        </div>
+
+        <div class="hero">
+            <h1>Help Me Get to ROBOCARNIVAL 2024! 🤖</h1>
+            <p>Hi Tita Candy and Tito Keanu! I'm so sorry to ask again, but I need your help to fund my trip to the national robotics competition in Cavite this September.</p>
+
+            <!-- Progress Bar - Now Static -->
+            <div class="progress-stats">
+                <div class="progress-raised">₱0 raised</div>
+                <div class="progress-goal">of ₱3,500 goal</div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="cta-container">
+                <button id="ctaButton">I Want to Help</button>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--gfm-gray);">Your support means everything to me.</p>
+
+            <div id="thankYouMessage" class="thank-you-message">
+                <h3>Thank you! ❤️</h3>
+                <p>Please message me directly so we can coordinate. Salamat po!</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>My Story</h2>
+            <p>First of all, thank you so much for even considering helping me. I know it's a lot to ask, and I'm incredibly grateful.</p>
+            <p>My team and I have worked really hard to qualify for <strong>ROBOCARNIVAL 2024</strong>, a major national robotics tournament in Cavite on September 6-7. We'll be leaving on September 4 to get set up.</p>
+            <p>This is a huge opportunity for me to learn, compete, and represent our family. The only thing standing between me and this amazing experience is the funding for travel and accommodation.</p>
+        </div>
+
+        <div class="section">
+            <h2>What Your Support Covers</h2>
+            <p>I've broken down the costs to be as transparent as possible. The total needed is <strong>₱3,500</strong>.</p>
+
+            <div class="budget-item">
+                <div class="budget-desc">🚌 Transportation (Manila to Cavite & Vice Versa)</div>
+                <div class="budget-cost">₱1,500</div>
+            </div>
+            <div class="budget-item">
+                <div class="budget-desc">🛌 Accommodation (Shared room for 3 nights)</div>
+                <div class="budget-cost">₱2,000</div>
+            </div>
+            <div class="budget-item" style="border-top: 2px solid #ddd; padding-top: 15px; font-weight: 600;">
+                <div class="budget-desc">Total Needed</div>
+                <div class="budget-cost">₱3,500</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Created with gratitude by Jesh Santeo O. Sabalboro • Thank you for your support!</p>
+        </div>
+    </div>
+
+    <!-- The Modal/Popup -->
+    <div class="modal-overlay" id="helpModal">
+        <div class="modal-content">
+            <h2>Will you help me?</h2>
+            <p>Your support would mean the world to me. Every little bit helps! 🙏</p>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-yes" id="modalYes">YES!</button>
+                <button class="modal-btn modal-no" id="modalNo">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get elements
+        const ctaButton = document.getElementById('ctaButton');
+        const helpModal = document.getElementById('helpModal');
+        const modalYes = document.getElementById('modalYes');
+        const modalNo = document.getElementById('modalNo');
+        const thankYouMessage = document.getElementById('thankYouMessage');
+
+        // Function to show the modal
+        function showModal() {
+            helpModal.classList.add('active');
+            // Reset the No button position when modal opens
+            modalNo.style.position = 'static';
+            modalNo.style.removeProperty('top');
+            modalNo.style.removeProperty('left');
+        }
+
+        // Function to move the "No" button randomly ANYWHERE on the screen
+        function moveNoButton() {
+            modalNo.classList.add('teleporting');
+
+            // Get the viewport dimensions
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+
+            // Get the button dimensions
+            const buttonRect = modalNo.getBoundingClientRect();
+            const buttonWidth = buttonRect.width;
+            const buttonHeight = buttonRect.height;
+
+            // Calculate max positions (considering button width/height so it stays on screen)
+            const maxX = viewportWidth - buttonWidth - 20; // -20 for a little margin
+            const maxY = viewportHeight - buttonHeight - 20;
+
+            // Generate random positions within the viewport
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+
+            // Change its positioning to absolute within the entire viewport
+            modalNo.style.position = 'fixed';
+            modalNo.style.left = randomX + 'px';
+            modalNo.style.top = randomY + 'px';
+            modalNo.style.zIndex = 101;
+        }
+
+        // Function to handle the "YES" choice
+        function handleYes() {
+            helpModal.classList.remove('active');
+            thankYouMessage.classList.add('show');
+            // Removed the code that updates the progress bar
+        }
+
+        // Event Listeners
+        ctaButton.addEventListener('click', showModal);
+        modalNo.addEventListener('click', moveNoButton);
+        modalYes.addEventListener('click', handleYes);
+
+        // Close modal if clicking outside
+        helpModal.addEventListener('click', function(e) {
+            if (e.target === helpModal) {
+                helpModal.classList.remove('active');
+            }
+        });
+
+    </script>
+</body>
+</html>
